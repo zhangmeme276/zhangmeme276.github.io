@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人网站</title>
+<style>
+:root{--paper:#f8f6f1;--ink:#211f1a;--muted:#655e53;--line:#e1dbd1;--blue:#1e3a5f;--dark:#1c1c1e;--serif:Georgia,"Noto Serif SC",serif;--sans:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans)}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,select,summary{cursor:pointer}button,.action{display:inline-block;padding:.48rem .85rem;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);text-decoration:none}button.primary,.action.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover,.action:hover{border-color:#718298}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #719ac7;outline-offset:3px}[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.rail{background:var(--dark);color:#f4f1eb;padding:1.8rem 0;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow:auto}.identity{padding:0 1.4rem 1.2rem;border-bottom:1px solid #ffffff20}.identity h2{font:1.35rem var(--serif);margin:.35rem 0;overflow-wrap:anywhere}.identity p{color:#c5c0b8;margin:0;font-size:.88rem}.identity .avatar{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#284361;font:2rem var(--serif);margin-bottom:.85rem;object-fit:cover}.rail nav{padding:.7rem 0}.rail nav button,.rail nav a{display:block;width:100%;text-align:left;color:#eee9e1;background:none;border:0;border-left:3px solid transparent;border-radius:0;padding:.48rem 1.25rem;text-decoration:none;font-size:.92rem}.rail nav [aria-current]{border-left-color:#9ab5d7;background:#ffffff13;color:white}.rail nav a:hover,.rail nav button:hover{background:#ffffff13}.rail .group{display:block;color:#bab4aa;font-size:.75rem;letter-spacing:.08em;padding:.65rem 1.4rem .2rem}
+main{width:min(100%,1120px);padding:clamp(1.15rem,4vw,3.6rem);margin-inline:auto}.toolbar,.actions,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}.toolbar{justify-content:space-between;margin-bottom:1.55rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}.eyebrow{color:var(--blue);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:0}.heading{font:clamp(2rem,4vw,3.3rem)/1.13 var(--serif);margin:.55rem 0 .75rem}.lead,.hint,.meta{color:var(--muted)}.lead{max-width:65ch}.hint,.meta{font-size:.9rem}.panel,.card{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:1.25rem}.panel{margin-top:1.2rem}.panel h2,.card h2{font:1.35rem var(--serif);margin:0 0 .55rem}.panel p,.card p{margin:.45rem 0}.empty{border:1px dashed #cfc5b7;border-radius:10px;padding:1.5rem;color:var(--muted);margin-top:1.2rem}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}.field{min-width:0;display:grid;gap:.25rem;align-content:start}.field.wide,.form .actions{grid-column:1/-1}.field > span:first-child{font-weight:650;font-size:.91rem}.field input:not([type=checkbox]),.field textarea,.field select{width:100%;padding:.5rem .65rem;border:1px solid #cfc7bb;background:white;border-radius:6px;color:var(--ink)}.field textarea{min-height:100px;resize:vertical}.field input[type=file]{font-size:.9rem}.field img{max-width:125px;max-height:85px;object-fit:contain}.entries{display:grid;gap:.55rem;margin-top:1rem}.entry{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.66rem .85rem;background:#fffdf9;border:1px solid var(--line);border-radius:8px}.entry strong{overflow-wrap:anywhere}.status{min-height:1.6rem;color:var(--blue);margin:.25rem 0}.status.error{color:#9a2626}.intro{white-space:pre-wrap;overflow-wrap:anywhere}.cards{display:grid;gap:1rem;margin-top:1.3rem;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}.cards.single{grid-template-columns:1fr}.cover{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:.6rem}.gallery{columns:3 210px;column-gap:14px;margin-top:1rem}.gallery figure{break-inside:avoid;margin:0 0 14px}.gallery button{display:block;padding:0;border:0;background:none;width:100%}.gallery img{display:block;width:100%;height:auto;border-radius:6px}.gallery figcaption{padding:.3rem .15rem;font-size:.87rem;color:var(--muted)}.filters{margin-top:1rem;padding:.8rem;background:#eeebe4;border-radius:8px}.filters label{font-size:.9rem;display:grid;gap:.2rem}.filters select{max-width:100%;border:1px solid var(--line);border-radius:6px;padding:.3rem;background:#fff}.contact{display:grid;gap:.35rem;padding:0 1.4rem 1rem}.contact a,.contact button{color:#fff;text-align:left;background:none;border:0;padding:0;font-size:.88rem;overflow-wrap:anywhere}.contact a:hover,.contact button:hover{text-decoration:underline}dialog{border:1px solid var(--line);border-radius:10px;max-width:min(92vw,1000px);max-height:92vh;background:var(--paper);padding:1rem}dialog::backdrop{background:#000b}dialog img{display:block;max-width:100%;max-height:75vh;margin:auto}dialog p{margin-bottom:0}.dialog-tools{justify-content:flex-end;margin-bottom:.65rem}
+@media(max-width:680px){.shell{display:block}.rail{position:static;height:auto;padding:.8rem 0}.identity{padding:0 1rem .65rem}.identity .avatar{width:54px;height:54px;float:left;margin:0 .7rem 0 0}.rail nav{display:flex;overflow-x:auto;padding:.3rem .65rem;gap:.2rem}.rail nav button,.rail nav a{width:auto;white-space:nowrap;padding:.42rem .6rem;border-left:0;border-bottom:2px solid transparent}.rail nav [aria-current]{border-bottom-color:#9ab5d7}.rail .group{display:none}.form{grid-template-columns:1fr}.toolbar{margin-bottom:1.1rem}.gallery{columns:2 140px}.contact{padding:.35rem 1rem;display:flex;flex-wrap:wrap;gap:.8rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="media"><div class="row dialog-tools"><button type="button" id="close-media">关闭 / Close</button></div><div id="media-content"></div></dialog>
+<script id="portfolio-data" type="application/json">{"version":1,"pages":["home","publications","work","competition","photography"],"custom":{},"home":{"nameZh":"张桉","nameEn":"Alex Lin","roleZh":"数据可视化研究者","roleEn":"Data Visualization Researcher","orgZh":"晨湾交互实验室（虚构）","orgEn":"Morning Bay Interaction Lab (fictional)","bioZh":"我设计帮助人们理解科学影像的交互工具，研究读者如何在照片、图表和注释之间建立联系。这是可编辑的个人网站示例，人物与经历均为虚构。","bioEn":"I design interactive tools that help people make sense of scientific images, studying how readers connect photographs, charts, and annotations. This editable portfolio uses a fictional profile.","researchZh":"科学影像的交互标注、可访问的数据可视化、面向公众的科学叙事。","researchEn":"Interactive annotation for scientific imagery, accessible data visualization, and public-facing science storytelling."},"settings":{"photoIntroZh":"观察笔记 · 以下两张影像来自哈勃公开图库，用于展示双语图注、题材筛选和原比例相册。影像版权署名见各图说明。","photoIntroEn":"Observation notes · These two public Hubble images demonstrate bilingual captions, subject filtering, and an uncropped gallery. Credits appear in each caption."},"stocks":[],"publications":[{"titleZh":"用分层注释引导读者探索天文影像","titleEn":"Guided Exploration of Astronomical Images with Layered Annotations","bodyZh":"比较固定标注与逐层展开的注释，观察两种设计如何影响读者定位画面细节和理解空间关系。","bodyEn":"Compares static labels with progressively disclosed annotations to explore how readers locate details and understand spatial relationships.","date":"2025","authors":"Alex Lin, Jamie Chen","venue":"示例论文 / Sample paper","home":true,"published":true},{"titleZh":"低视力读者如何浏览图文并排的科普资料","titleEn":"How Low-Vision Readers Navigate Illustrated Science Articles","bodyZh":"记录读者使用放大与键盘导航时切换图文的路径，并提出图注位置与焦点顺序的改进建议。","bodyEn":"Documents how readers move between text and images with magnification and keyboard navigation, and proposes improvements to caption placement and focus order.","date":"2024","authors":"Jamie Chen, Alex Lin","venue":"示例论文 / Sample paper","home":false,"published":true}],"work":[{"titleZh":"研究助理","titleEn":"Research Assistant","bodyZh":"为科学影像浏览器搭建交互原型，组织可用性访谈，并将观察结果整理为设计迭代计划。","bodyEn":"Prototyped an interactive scientific image viewer, ran usability interviews, and turned observations into a design iteration plan.","date":"2024–2026","orgZh":"晨湾交互实验室","orgEn":"Morning Bay Interaction Lab"},{"titleZh":"数据可视化实习生","titleEn":"Data Visualization Intern","bodyZh":"整理开放数据，并为线上展览制作可在手机浏览的图表与配套说明。","bodyEn":"Prepared open datasets and designed mobile-friendly charts and captions for an online exhibition.","date":"2023","orgZh":"北岸科学工作室","orgEn":"North Shore Science Studio"}],"competition":[{"titleZh":"星图笔记","titleEn":"Sky Atlas Notes","bodyZh":"一个可对比同一天体不同观测影像的原型。读者可以切换图层、阅读标注，并沿着图像探索对应的解释。","bodyEn":"A prototype for comparing observations of the same object. Readers can switch layers, follow annotations, and explore explanations in context.","date":"2025"},{"titleZh":"科学传播设计奖（示例）","titleEn":"Science Communication Design Award (Example)","bodyZh":"为一套面向公共展览的无障碍科学图解而设的虚构获奖条目。","bodyEn":"A fictional award entry for an accessible set of science illustrations designed for public exhibitions.","date":"2024"}],"cocktails":[],"reading":[],"photography":[{"image":"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-pilars.png","alt":"Wide Hubble view of the pillars of gas and dust in the Eagle Nebula","titleZh":"鹰状星云 · 宽幅观测｜NASA、ESA、Hubble Heritage Team (STScI/AURA)","titleEn":"Eagle Nebula · Wide View | NASA, ESA and Hubble Heritage Team (STScI/AURA)","medium":"digital","topic":"nature"},{"image":"https://science.nasa.gov/wp-content/uploads/2023/04/hubble-eaglenebula-browse-jpg.webp","alt":"Three towering columns of dust silhouetted against green-blue gas","titleZh":"创生之柱 · 首次观测影像｜NASA、ESA、STScI、Jeff Hester (ASU)","titleEn":"Pillars of Creation · Original Hubble View | NASA, ESA, STScI and Jeff Hester (ASU)","date":"1995","medium":"digital","topic":"nature"}],"cameras":[],"guitar":[],"recipes":[],"tarot":[]}</script>
+<script id="portfolio-runtime">
+'use strict';
+
+const both = (key, label, type = 'text') => [
+  [key + 'Zh', label + ' · 中文', type], [key + 'En', label + ' · English', type]
+];
+const common = [...both('title','标题'), ...both('body','正文','textarea'), ['date','日期 / 时间范围'], ['image','封面图片','image'], ['alt','图片替代文字'], ['url','相关链接','url']];
+const schema = {
+  home: {labels:['主页','Home'], icon:'⌂', single:true, fields:[
+    ...both('name','姓名'), ...both('role','身份 / 职称'), ...both('org','机构'), ...both('bio','个人介绍','textarea'),
+    ...both('research','研究方向','textarea'), ...both('activities','其他活动','textarea'),
+    ['avatar','头像','image'], ['email','电子邮件','email'], ['scholar','Google Scholar 链接','url'], ['linkedin','LinkedIn 链接','url'], ['website','其他社交链接','url'], ['wechat','微信号'], ['qr','微信二维码','image'], ['cvZh','中文简历 PDF','pdf'], ['cvEn','英文简历 PDF','pdf']
+  ]},
+  publications:{labels:['论文','Publications'],icon:'▤',fields:[...common,['authors','作者'],['venue','期刊 / 会议'],['paper','论文 PDF','pdf'],['slides','Slides PDF','pdf'],['code','代码链接','url'],['home','在主页展示','checkbox'],['published','在论文页展示','checkbox']]},
+  work:{labels:['工作经历','Work Experience'],icon:'▣',fields:[...common,...both('org','组织 / 公司')]},
+  competition:{labels:['奖项与项目','Awards & Projects'],icon:'◇',fields:[...common,...both('org','颁发机构 / 合作单位')]},
+  cocktails:{labels:['调酒','Bartending'],icon:'♜',fields:[...common,...both('ingredients','配方','textarea'),...both('steps','调制步骤','textarea')]},
+  reading:{labels:['阅读','Reading'],icon:'▥',fields:[...common,['authors','作者']]},
+  photography:{labels:['摄影','Photography'],icon:'◉',fields:[['image','照片','image'],['alt','图片替代文字'],...both('title','照片说明'),['date','拍摄日期'],['medium','媒介','select',[['digital','数码'],['film','胶片']]],['topic','题材','select',[['street','街拍'],['nature','自然'],['food','美食'],['travel','旅行'],['museum','博物馆'],['portrait','人像']]],['stock','已有胶卷型号','stock'],['newStock','新增胶卷型号']]},
+  cameras:{labels:['摄影设备','Camera Gear'],icon:'◈',fields:[...common,['price','价格']]},
+  guitar:{labels:['吉他','Guitar'],icon:'♫',fields:[...common,['recording','音频文件','audio'],['video','视频链接','url']]},
+  recipes:{labels:['菜谱','Recipes'],icon:'♨',fields:[...common,...both('ingredients','食材','textarea'),...both('steps','步骤','textarea')]},
+  tarot:{labels:['塔罗','Tarot'],icon:'✦',fields:common}
+};
+const pageTypes = Object.keys(schema);
+const pagePresets = ['home','publications','work','competition','cameras'];
+const photographyIntro = [...both('photoIntro','摄影引言','textarea'),['photoIntroImage','摄影引言配图','image'],['photoIntroAlt','引言配图替代文字']];
+const initial = JSON.parse(document.getElementById('portfolio-data').textContent);
+const exported = initial !== null;
+const empty = () => ({version:1, pages:[], custom:{}, home:{}, settings:{}, stocks:[], ...Object.fromEntries(pageTypes.filter(key => key !== 'home').map(key => [key,[]]))});
+const query = new URLSearchParams(window.location.search);
+const exampleMode = !exported && query.get('example') === '1';
+const examplePreview = exampleMode && query.get('edit') !== '1';
+const draftKey = exampleMode ? 'example-draft' : 'draft';
+const samplePhotos = [
+  {
+    image:'https://science.nasa.gov/wp-content/uploads/2023/09/hubble-pilars.png',
+    alt:'Wide Hubble view of the pillars of gas and dust in the Eagle Nebula',
+    titleZh:'鹰状星云 · 宽幅观测｜NASA、ESA、Hubble Heritage Team (STScI/AURA)',
+    titleEn:'Eagle Nebula · Wide View | NASA, ESA and Hubble Heritage Team (STScI/AURA)',
+    medium:'digital', topic:'nature'
+  },
+  {
+    image:'https://science.nasa.gov/wp-content/uploads/2023/04/hubble-eaglenebula-browse-jpg.webp',
+    alt:'Three towering columns of dust silhouetted against green-blue gas',
+    titleZh:'创生之柱 · 首次观测影像｜NASA、ESA、STScI、Jeff Hester (ASU)',
+    titleEn:'Pillars of Creation · Original Hubble View | NASA, ESA, STScI and Jeff Hester (ASU)',
+    date:'1995', medium:'digital', topic:'nature'
+  }
+];
+function sampleDraft() {
+  return {
+    ...empty(),
+    pages:['home','publications','work','competition','photography'],
+    home:{
+      nameZh:'林澄', nameEn:'Alex Lin', roleZh:'数据可视化研究者', roleEn:'Data Visualization Researcher',
+      orgZh:'晨湾交互实验室（虚构）', orgEn:'Morning Bay Interaction Lab (fictional)',
+      bioZh:'我设计帮助人们理解科学影像的交互工具，研究读者如何在照片、图表和注释之间建立联系。这是可编辑的个人网站示例，人物与经历均为虚构。',
+      bioEn:'I design interactive tools that help people make sense of scientific images, studying how readers connect photographs, charts, and annotations. This editable portfolio uses a fictional profile.',
+      researchZh:'科学影像的交互标注、可访问的数据可视化、面向公众的科学叙事。',
+      researchEn:'Interactive annotation for scientific imagery, accessible data visualization, and public-facing science storytelling.'
+    },
+    publications:[
+      {
+        titleZh:'用分层注释引导读者探索天文影像', titleEn:'Guided Exploration of Astronomical Images with Layered Annotations',
+        authors:'Alex Lin, Jamie Chen', venue:'示例论文 / Sample paper', date:'2025',
+        bodyZh:'比较固定标注与逐层展开的注释，观察两种设计如何影响读者定位画面细节和理解空间关系。',
+        bodyEn:'Compares static labels with progressively disclosed annotations to explore how readers locate details and understand spatial relationships.',
+        home:true, published:true
+      },
+      {
+        titleZh:'低视力读者如何浏览图文并排的科普资料', titleEn:'How Low-Vision Readers Navigate Illustrated Science Articles',
+        authors:'Jamie Chen, Alex Lin', venue:'示例论文 / Sample paper', date:'2024',
+        bodyZh:'记录读者使用放大与键盘导航时切换图文的路径，并提出图注位置与焦点顺序的改进建议。',
+        bodyEn:'Documents how readers move between text and images with magnification and keyboard navigation, and proposes improvements to caption placement and focus order.',
+        home:false, published:true
+      }
+    ],
+    work:[
+      {
+        titleZh:'研究助理', titleEn:'Research Assistant', orgZh:'晨湾交互实验室', orgEn:'Morning Bay Interaction Lab', date:'2024–2026',
+        bodyZh:'为科学影像浏览器搭建交互原型，组织可用性访谈，并将观察结果整理为设计迭代计划。',
+        bodyEn:'Prototyped an interactive scientific image viewer, ran usability interviews, and turned observations into a design iteration plan.'
+      },
+      {
+        titleZh:'数据可视化实习生', titleEn:'Data Visualization Intern', orgZh:'北岸科学工作室', orgEn:'North Shore Science Studio', date:'2023',
+        bodyZh:'整理开放数据，并为线上展览制作可在手机浏览的图表与配套说明。',
+        bodyEn:'Prepared open datasets and designed mobile-friendly charts and captions for an online exhibition.'
+      }
+    ],
+    competition:[
+      {
+        titleZh:'星图笔记', titleEn:'Sky Atlas Notes', date:'2025',
+        bodyZh:'一个可对比同一天体不同观测影像的原型。读者可以切换图层、阅读标注，并沿着图像探索对应的解释。',
+        bodyEn:'A prototype for comparing observations of the same object. Readers can switch layers, follow annotations, and explore explanations in context.'
+      },
+      {
+        titleZh:'科学传播设计奖（示例）', titleEn:'Science Communication Design Award (Example)', date:'2024',
+        bodyZh:'为一套面向公共展览的无障碍科学图解而设的虚构获奖条目。',
+        bodyEn:'A fictional award entry for an accessible set of science illustrations designed for public exhibitions.'
+      }
+    ],
+    settings:{
+      photoIntroZh:'观察笔记 · 以下两张影像来自哈勃公开图库，用于展示双语图注、题材筛选和原比例相册。影像版权署名见各图说明。',
+      photoIntroEn:'Observation notes · These two public Hubble images demonstrate bilingual captions, subject filtering, and an uncropped gallery. Credits appear in each caption.'
+    },
+    photography:samplePhotos.map(photo => ({...photo}))
+  };
+}
+let data = exported ? initial : exampleMode ? sampleDraft() : empty();
+let view = exported || examplePreview ? 'preview' : 'editor';
+let section = exampleMode ? 'home' : 'pages', page = null, lang = 'zh', index = null;
+let filters = {medium:'all',topic:'all',stock:'all'};
+let message = '', error = false, dirty = false, busy = false;
+const byId = id => document.getElementById(id);
+const app = byId('app');
+const t = (zh,en) => lang === 'zh' ? zh : en;
+const definition = key => schema[key] || {labels:data.custom[key],icon:'□',fields:common};
+const sectionName = key => {
+  const [zh,en] = definition(key).labels;
+  return t(zh || en,en || zh);
+};
+const content = (row,key) => row[key + (lang === 'zh' ? 'Zh' : 'En')] || row[key + (lang === 'zh' ? 'En' : 'Zh')] || '';
+const escape = (value = '') => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const stockKey = name => name.trim().replace(/\s+/g,' ').toLowerCase();
+const safeLink = value => {
+  try { const url = new URL(value); return ['https:','http:'].includes(url.protocol) ? url.href : ''; }
+  catch { return ''; }
+};
+const assetPattern = {
+  image:/^data:image\/(?:png|jpeg|webp|gif|avif);base64,[A-Za-z0-9+/=]+$/,
+  pdf:/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/,
+  audio:/^data:audio\/(?:mpeg|mp4|wav|x-wav|ogg|webm|aac);base64,[A-Za-z0-9+/=]+$/
+};
+const assetKinds = Object.keys(assetPattern);
+const stockNames = d => [...new Map([...d.stocks, ...d.photography.filter(item => item.medium === 'film').map(item => item.stock)]
+  .filter(Boolean).map(name => [stockKey(name),name])).values()];
+const isVisible = key => data.pages.includes(key);
+const visitorPages = () => data.pages.filter(key => key !== 'cameras');
+
+function safeBackup(raw) {
+  if (!raw || raw.version !== 1 || !raw.home || typeof raw.home !== 'object') throw new Error('请选择从本编辑台导出的 JSON 备份。');
+  const next = empty();
+  function clean(row, fields) {
+    if (!row || typeof row !== 'object') throw new Error('备份中的条目格式不正确。');
+    return Object.fromEntries(fields.flatMap(([key,,type,opts]) => {
+      const value = row[key];
+      if (key === 'newStock') return [];
+      if (type === 'checkbox') return [[key,value === true]];
+      if (typeof value !== 'string') return [];
+      if (assetKinds.includes(type) && !assetPattern[type].test(value) &&
+          !(type === 'image' && samplePhotos.some(photo => photo.image === value))) return [];
+      if (type === 'url' && !safeLink(value)) return [];
+      if (type === 'select' && !opts.some(([option]) => option === value)) return [];
+      return [[key,value.trim()]];
+    }));
+  }
+  next.home = clean(raw.home,schema.home.fields);
+  for (const key of Object.keys(schema).filter(key => key !== 'home')) {
+    if (!Array.isArray(raw[key])) throw new Error('备份缺少页面条目。');
+    next[key] = raw[key].map(row => clean(row,schema[key].fields));
+  }
+  next.stocks = Array.isArray(raw.stocks) ? raw.stocks.filter(name => typeof name === 'string').map(name => name.trim()).filter(Boolean) : [];
+  Object.assign(next.settings,clean(raw.settings || {},photographyIntro));
+  if (Array.isArray(raw.pages)) {
+    for (const [key,labels] of Object.entries(raw.custom || {})) {
+      if (!/^custom-[a-z0-9-]+$/.test(key) || !Array.isArray(labels) ||
+          labels.length !== 2 || !labels.every(label => typeof label === 'string') ||
+          !labels.some(label => label.trim()) || !Array.isArray(raw[key])) continue;
+      next.custom[key] = labels.map(label => label.trim().slice(0,80));
+      next[key] = raw[key].map(row => clean(row,common));
+    }
+    next.pages = [...new Set(raw.pages.filter(key =>
+      typeof key === 'string' && (pageTypes.includes(key) || Object.hasOwn(next.custom,key))))];
+  } else {
+    // Older drafts offered all page types by default. Carry forward sections with content.
+    next.pages = pageTypes.filter(key => {
+      if (key === 'home') return Object.values(next.home).some(Boolean) || next.publications.some(row => row.home);
+      if (raw.settings?.[key] === false) return false;
+      return next[key].length > 0 || key === 'photography' &&
+        (next.cameras.length > 0 || Object.values(next.settings).some(Boolean));
+    });
+  }
+  if (!next.pages.includes('photography')) next.pages = next.pages.filter(key => key !== 'cameras');
+  return next;
+}
+
+const db = exported || examplePreview ? null : new Promise((resolve,reject) => {
+  const request = indexedDB.open('personal-portfolio-template-v1',1);
+  request.onupgradeneeded = () => request.result.createObjectStore('portfolio');
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+});
+async function database(mode, operation) {
+  const connection = await db;
+  return new Promise((resolve,reject) => {
+    const tx = connection.transaction('portfolio',mode);
+    const request = operation(tx.objectStore('portfolio'));
+    tx.oncomplete = () => resolve(request.result);
+    tx.onabort = tx.onerror = () => reject(tx.error || request.error);
+  });
+}
+async function persist(next, notice) {
+  await database('readwrite', store => store.put(next,draftKey));
+  data = next;
+  dirty = false;
+  message = notice;
+  error = false;
+}
+function status(text, failed = false) {
+  message = text;
+  error = failed;
+  const line = byId('status');
+  if (line) { line.textContent = message; line.classList.toggle('error',error); }
+}
+const icon = key => '<span aria-hidden="true">' + definition(key).icon + '</span> ';
+const entryTitle = (row,key) => content(row,'title') || row.alt || sectionName(key);
+const image = (src,alt,cls='cover') => src ? '<img class="' + cls + '" src="' + escape(src) + '" alt="' + escape(alt) + '" loading="lazy" decoding="async">' : '';
+function external(url,label) {
+  const href = safeLink(url);
+  return href ? '<a class="action" target="_blank" rel="noopener noreferrer" href="' + escape(href) + '">' + label + '</a>' : '';
+}
+function download(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),60000);
+}
+async function readAsset(file,type) {
+  if (file.size > 12 * 1024 * 1024) throw new Error('单个附件上限为 12 MB。请压缩后重试。');
+  const src = await new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  if (!assetPattern[type].test(src)) throw new Error('附件格式不受支持。图片请选择 JPG、PNG、WebP、GIF 或 AVIF。');
+  return src;
+}
+function fileLink(row,key,label,filename) {
+  return row[key] ? '<button type="button" data-file="' + escape(key) + '" data-filename="' + escape(filename) + '">' + label + '</button>' : '';
+}
+function media(src,alt) {
+  byId('media-content').innerHTML = image(src,alt) + '<p>' + escape(alt) + '</p>';
+  byId('media').showModal();
+}
+byId('close-media').onclick = () => byId('media').close();
+byId('media').onclick = event => { if (event.target === byId('media')) byId('media').close(); };
+
+function editorField([key,label,type,options], row) {
+  const value = row[key] ?? '';
+  const name = ' name="' + key + '"';
+  let input;
+  if (type === 'textarea') input = '<textarea' + name + '>' + escape(value) + '</textarea>';
+  else if (type === 'checkbox') input = '<input type="checkbox"' + name + (value ? ' checked' : '') + '>';
+  else if (type === 'select' || type === 'stock') {
+    const values = type === 'stock' ? [['','请选择'], ...stockNames(data).map(stock => [stock,stock])] : options;
+    input = '<select' + name + '>' + values.map(([v,l]) => '<option value="' + escape(v) + '"' + (v === value ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select>';
+  } else if (assetKinds.includes(type)) {
+    const accept = {image:'.jpg,.jpeg,.png,.webp,.gif,.avif',pdf:'application/pdf',audio:'.mp3,.m4a,.wav,.ogg,.webm,.aac'};
+    input = '<input type="file"' + name + ' accept="' + accept[type] + '">' +
+      (value ? '<span class="hint">已保存附件</span>' + (type === 'image' ? image(value,label) : '') + '<span class="hint"><input type="checkbox" name="remove-' + key + '"> 移除附件</span>' : '');
+  } else input = '<input type="' + type + '"' + name + ' value="' + escape(value) + '">';
+  return '<label class="field' + (type === 'textarea' ? ' wide' : '') + '" data-field="' + key + '"><span>' + label + '</span>' + input + '</label>';
+}
+function editorRail() {
+  return '<aside class="rail"><div class="identity"><h2>个人网站模板</h2><p>内容编辑台</p></div><nav aria-label="编辑页面"><span class="group">页面与资料</span>' +
+    '<button data-section="pages"' + (section === 'pages' ? ' aria-current="page"' : '') + '>＋ 管理页面</button>' +
+    data.pages.map(key => '<button data-section="' + key + '"' + (key === section ? ' aria-current="page"' : '') + '>' + icon(key) + escape(sectionName(key)) + '</button>').join('') +
+    '<button data-section="settings"' + (section === 'settings' ? ' aria-current="page"' : '') + '>⚙ 页面设置与备份</button></nav></aside>';
+}
+function renderEditor() {
+  const settings = section === 'settings';
+  const managing = section === 'pages';
+  const def = settings || managing ? null : definition(section);
+  const editing = def && (def.single || index !== null);
+  const entry = editing ? (def.single ? data.home : data[section][index]) || {published:true} : null;
+  const workspaceLink = exampleMode ? '<a class="action" href="?">返回我的草稿</a>' : '<a class="action" href="?example=1">查看完整示例</a>';
+  app.innerHTML = '<div class="shell">' + editorRail() + '<main><div class="toolbar"><span class="eyebrow">' +
+    (exampleMode ? '示例编辑台' : '网站编辑台') + '</span><div class="actions">' + workspaceLink +
+    '<button data-preview>预览网站</button><button class="primary" data-export>下载网站 HTML</button></div></div>' +
+    '<h1 class="heading">' + (managing ? '管理页面' : settings ? '页面设置与备份' : escape(sectionName(section))) + '</h1><p id="status" role="status" class="status' + (error ? ' error' : '') + '">' + escape(message) + '</p>' +
+    (managing ? pageManager() : settings ? settingsMarkup() : '<p class="lead">' + (def.single ? '填写双语资料，上传头像、微信二维码和简历。保存后可切换到访客预览。' :
+      section === 'publications' ? '同一条论文可独立选择在主页、论文页或两个页面展示。' :
+      section === 'photography' ? '上传原比例照片，设置拍摄媒介和题材。胶片照片可选已有型号，也可以新增。' : '添加、编辑和排序本页内容。') + '</p>' +
+      (def.single ? '' : '<div class="actions"><button class="primary" data-new>添加条目</button></div>') +
+      (editing ? '<section class="panel"><h2>' + (def.single ? '个人资料' : index === data[section].length ? '新条目' : '编辑条目') + '</h2><form id="editor-form" class="form">' +
+        def.fields.map(field => editorField(field,entry)).join('') + '<div class="actions"><button type="submit" class="primary">保存</button>' +
+        (def.single ? '' : '<button type="button" data-cancel>取消</button>') + '</div></form></section>' : '') +
+      (def.single ? '' : entriesMarkup())) + '</main></div>';
+  const form = byId('editor-form');
+  if (form) {
+    form.oninput = () => { dirty = true; syncFilmFields(form); };
+    form.onsubmit = event => saveForm(event,form,entry);
+    syncFilmFields(form);
+  }
+  const backup = byId('backup-file');
+  if (backup) backup.onchange = () => importBackup(backup.files[0],backup);
+}
+function entriesMarkup() {
+  return data[section].length ? '<div class="entries">' + data[section].map((row,i,all) =>
+    '<div class="entry"><strong>' + escape(entryTitle(row,section)) + '</strong><div class="actions"><button data-edit="' + i + '">编辑</button>' +
+    (i > 0 ? '<button data-move="' + i + '" data-offset="-1">上移</button>' : '') +
+    (i < all.length - 1 ? '<button data-move="' + i + '" data-offset="1">下移</button>' : '') +
+    '<button data-remove="' + i + '">删除</button></div></div>').join('') + '</div>' :
+    '<p class="empty">还没有内容。点击「添加条目」开始。</p>';
+}
+function pageManager() {
+  const available = [...pagePresets,...Object.keys(data.custom)].filter(key => !isVisible(key) && (key !== 'cameras' || isVisible('photography')));
+  const list = data.pages.map((key,i) =>
+    '<div class="entry"><strong>' + escape(sectionName(key)) + '</strong><div class="actions">' +
+    '<button data-section="' + key + '">编辑</button>' +
+    (i > 0 ? '<button data-shift="' + i + '" data-offset="-1">上移</button>' : '') +
+    (i < data.pages.length - 1 ? '<button data-shift="' + i + '" data-offset="1">下移</button>' : '') +
+    '<button data-detach="' + key + '">移出导航</button></div></div>').join('');
+  return '<p class="lead">按需要添加页面。排在最前的访客页面会作为网站入口，摄影设备展示在摄影页内。</p>' +
+    (list ? '<div class="entries">' + list + '</div>' : '<p class="empty">还没有页面。从下方选择一个页面类型，或填写名称创建自定义页面。</p>') +
+    '<section class="panel"><h2>添加页面</h2><form id="add-page" class="form">' +
+    '<label class="field"><span>页面类型</span><select name="kind">' +
+    available.map(key => '<option value="' + key + '">' + escape(sectionName(key)) + '</option>').join('') +
+    '<option value="custom">自定义页面</option></select></label>' +
+    '<div class="actions"><button class="primary">添加所选页面</button></div></form>' +
+    '<form id="custom-page" class="form" hidden><label class="field"><span>中文页面名称</span><input name="zh" maxlength="80"></label>' +
+    '<label class="field"><span>English page name</span><input name="en" maxlength="80"></label>' +
+    '<div class="actions"><button class="primary">创建自定义页面</button></div></form></section>';
+}
+function settingsMarkup() {
+  return (isVisible('photography') ? '<section class="panel"><h2>摄影页引言</h2><form id="photo-intro" class="form">' +
+    photographyIntro.map(field => editorField(field,data.settings)).join('') +
+    '<div class="actions"><button class="primary">保存摄影引言</button></div></form></section>' : '') +
+    '<section class="panel"><h2>备份与分享</h2><p>当前草稿和附件保存在此浏览器。JSON 备份可以在另一台设备恢复编辑；网站 HTML 可以交给别人浏览，或作为静态站点部署。</p>' +
+    '<div class="actions"><button data-backup>导出可编辑备份</button><button data-template>下载空白编辑模板</button></div>' +
+    '<label class="field"><span>导入 JSON 备份并替换当前草稿</span><input type="file" id="backup-file" accept=".json,application/json"></label></section>';
+}
+function syncFilmFields(form) {
+  const medium = form.elements.namedItem('medium');
+  if (!medium) return;
+  for (const key of ['stock','newStock']) form.querySelector('[data-field="' + key + '"]').hidden = medium.value !== 'film';
+}
+async function saveForm(event,form,previous) {
+  event.preventDefault();
+  if (busy) return;
+  const key = section, position = index, next = structuredClone(data);
+  const fields = new FormData(form);
+  const submit = form.querySelector('[type=submit]');
+  busy = submit.disabled = true;
+  try {
+    const row = {};
+    for (const [name,,type] of definition(key).fields) {
+      const value = fields.get(name);
+      if (assetKinds.includes(type)) {
+        if (value?.size) row[name] = await readAsset(value,type);
+        else if (previous[name] && !fields.has('remove-' + name)) row[name] = previous[name];
+      } else if (type === 'checkbox') row[name] = fields.has(name);
+      else if (value?.trim()) row[name] = value.trim();
+      if (type === 'url' && row[name] && !safeLink(row[name])) throw new Error('链接请使用完整的 https:// 或 http:// 地址。');
+    }
+    if (key === 'photography') {
+      if (!row.image || !row.alt) throw new Error('请上传照片并填写图片替代文字。');
+      if (row.medium === 'film') {
+        const name = (row.newStock || row.stock || '').trim().replace(/\s+/g,' ');
+        if (!name) throw new Error('请选择或添加胶卷型号。');
+        const known = stockNames(next).find(stock => stockKey(stock) === stockKey(name));
+        row.stock = known || name;
+        if (!known) next.stocks.push(name);
+      } else delete row.stock;
+      delete row.newStock;
+    } else if (key !== 'home' && !row.titleZh && !row.titleEn) throw new Error('请至少填写一个语言版本的标题。');
+    if (key === 'home') next.home = row;
+    else next[key][position] = row;
+    await persist(next,'已保存，可以打开网站预览。');
+    index = null;
+    render();
+  } catch (err) { status(err.message || '保存失败，请重试。',true); }
+  finally { busy = submit.disabled = false; }
+}
+async function importBackup(file,input) {
+  if (!file || busy) return;
+  if (!confirm('用选中的备份替换此浏览器内的当前草稿？')) { input.value = ''; return; }
+  busy = true;
+  try {
+    await persist(safeBackup(JSON.parse(await file.text())),'备份已恢复。');
+    render();
+  } catch (err) { status(err.message || '导入失败。',true); input.value = ''; }
+  finally { busy = false; }
+}
+
+function publicRail() {
+  const h = isVisible('home') ? data.home : {};
+  const name = content(h,'name') || t('你的名字','Your Name');
+  return '<aside class="rail"><div class="identity">' + (h.avatar ? image(h.avatar,name,'avatar') : '<div class="avatar" aria-hidden="true">' + escape(Array.from(name)[0]) + '</div>') +
+    '<h2>' + escape(name) + '</h2><p>' + escape(content(h,'role')) + '</p><p>' + escape(content(h,'org')) + '</p></div><nav aria-label="' + t('网站导航','Site navigation') + '">' +
+    visitorPages().map(key => '<button data-page="' + key + '"' + (page === key ? ' aria-current="page"' : '') + '>' + icon(key) + escape(sectionName(key)) + '</button>').join('') +
+    '</nav><div class="contact">' + (h.email ? '<a href="mailto:' + escape(encodeURIComponent(h.email)) + '">' + escape(h.email) + '</a>' : '') +
+    external(h.scholar,'Google Scholar') + external(h.linkedin,'LinkedIn') + external(h.website,t('其他链接','Other link')) +
+    (h.qr || h.wechat ? '<button data-wechat>WeChat</button>' : '') + fileLink(h,'cvZh','中文简历','cv-zh.pdf') + fileLink(h,'cvEn','English CV','cv-en.pdf') + '</div></aside>';
+}
+function block(text) { return text ? '<p class="intro">' + escape(text) + '</p>' : ''; }
+function card(row,key,i) {
+  const heading = entryTitle(row,key);
+  const meta = [row.date, row.authors, row.venue, content(row,'org'), row.price].filter(Boolean).join(' · ');
+  const details = ['ingredients','steps'].map((field,j) => {
+    const value = content(row,field);
+    return value ? '<h3>' + (j ? t('步骤','Steps') : t('配料','Ingredients')) + '</h3>' + block(value) : '';
+  }).join('');
+  const buttons = external(row.url,t('链接','Link')) + external(row.code,'Code') + external(row.video,t('视频','Video')) +
+    fileLink(row,'paper','Paper PDF','paper.pdf') + fileLink(row,'slides','Slides PDF','slides.pdf');
+  return '<article class="card" data-record="' + key + '" data-index="' + i + '">' + image(row.image,row.alt || heading) +
+    '<h2>' + escape(heading) + '</h2>' + (meta ? '<p class="meta">' + escape(meta) + '</p>' : '') +
+    block(content(row,'body')) + (details ? '<details><summary>' + t('查看配料与步骤','View ingredients and steps') + '</summary>' + details + '</details>' : '') +
+    (row.recording ? '<audio preload="none" controls src="' + escape(row.recording) + '"></audio>' : '') +
+    (buttons ? '<div class="actions">' + buttons + '</div>' : '') + '</article>';
+}
+function cards(key,predicate = () => true) {
+  return '<div class="cards' + (['publications','work'].includes(key) ? ' single' : '') + '">' +
+    data[key].map((row,i) => predicate(row) ? card(row,key,i) : '').join('') + '</div>';
+}
+function photography() {
+  const films = data.photography.filter(row => row.medium === 'film' && row.stock);
+  const names = [...new Map(films.map(row => [stockKey(row.stock),row.stock])).entries()];
+  const options = (key,label,values) => '<label>' + label + '<select data-filter="' + key + '">' +
+    [['all',t('全部','All')],...values].map(([v,l]) => '<option value="' + escape(v) + '"' + (filters[key] === v ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select></label>';
+  const topics = [t('街拍','Street'),t('自然','Nature'),t('美食','Food'),t('旅行','Travel'),t('博物馆','Museum'),t('人像','Portrait')];
+  const gallery = data.photography.map((row,i) => {
+    const medium = row.medium || 'digital';
+    if ((filters.medium !== 'all' && filters.medium !== medium) ||
+        (filters.topic !== 'all' && filters.topic !== row.topic) ||
+        (filters.medium === 'film' && filters.stock !== 'all' && filters.stock !== stockKey(row.stock || ''))) return '';
+    const caption = [content(row,'title'),row.date,medium === 'film' ? row.stock : ''].filter(Boolean).join(' · ');
+    return '<figure><button data-photo="' + i + '" aria-label="' + escape(caption || row.alt) + '">' + image(row.image,row.alt) + '</button><figcaption>' + escape(caption) + '</figcaption></figure>';
+  }).join('');
+  return image(data.settings.photoIntroImage,data.settings.photoIntroAlt || '') + block(content(data.settings,'photoIntro')) +
+    (isVisible('cameras') && data.cameras.length ? '<h2>' + t('摄影设备','Camera Gear') + '</h2>' + cards('cameras') : '') +
+    (data.photography.length ? '<div class="row filters">' + options('medium',t('媒介','Medium'),[['digital',t('数码','Digital')],['film',t('胶片','Film')]]) +
+      options('topic',t('题材','Subject'),schema.photography.fields.find(field => field[0] === 'topic')[3].map(([v],i) => [v,topics[i]])) +
+      (filters.medium === 'film' && names.length ? options('stock',t('胶卷型号','Film Stock'),names) : '') + '</div>' : '') +
+    (gallery ? '<div class="gallery">' + gallery + '</div>' : emptyPublic());
+}
+function emptyPublic() { return '<p class="empty">' + t('这里暂时没有内容。','No items here yet.') + '</p>'; }
+function renderPublic() {
+  const pages = visitorPages();
+  if (!pages.includes(page)) page = pages[0] || null;
+  const h = isVisible('home') ? data.home : {};
+  const name = content(h,'name') || t('你的名字','Your Name');
+  const heading = page === 'home' ? name : page ? sectionName(page) : t('个人网站','Personal Website');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = heading + (page === 'home' ? '' : ' · ' + name);
+  let body;
+  if (!page) body = '<p class="empty">' + t('还没有添加页面。','No pages have been added yet.') + '</p>';
+  else if (page === 'home') {
+    body = block(content(h,'bio')) || '<p class="lead">' + t('在这里介绍你自己、你的工作和你的兴趣。','Introduce yourself, your work, and your interests here.') + '</p>';
+    for (const [field,label] of [['research',t('研究方向','Research Interests')],['activities',t('其他活动','Other Activities')]]) {
+      if (content(h,field)) body += '<section class="panel"><h2>' + label + '</h2>' + block(content(h,field)) + '</section>';
+    }
+    if (data.publications.some(row => row.home)) body += '<section class="panel"><h2>' + t('精选论文','Selected Publications') + '</h2>' + cards('publications',row => row.home) + '</section>';
+  } else if (page === 'photography') body = photography();
+  else {
+    const list = page === 'publications' ? data[page].filter(row => row.published) : data[page];
+    body = list.length ? cards(page,row => page !== 'publications' || row.published) : emptyPublic();
+  }
+  app.innerHTML = '<div class="shell">' + publicRail() + '<main><div class="toolbar"><span class="eyebrow">' +
+    (exported ? escape(name) : exampleMode ? t('示例网站预览','Example Site Preview') : t('访客预览','Visitor Preview')) + '</span><div class="actions">' +
+    (exported ? '' : examplePreview
+      ? '<a class="action" href="?">返回我的草稿</a><a class="action primary" href="?example=1&amp;edit=1">编辑示例</a>'
+      : (exampleMode ? '' : '<a class="action" href="?example=1">查看完整示例</a>') + '<button data-return>返回编辑台</button>') +
+    '<button data-lang="zh" aria-pressed="' + (lang === 'zh') + '">中文</button><button data-lang="en" aria-pressed="' + (lang === 'en') + '">EN</button></div></div><h1 class="heading">' + escape(heading) + '</h1>' + body + '</main></div>';
+}
+function render() {
+  if (view === 'editor') {
+    document.title = '个人网站模板 · 编辑台';
+    document.documentElement.lang = 'zh-CN';
+    renderEditor();
+  } else renderPublic();
+}
+function portableHtml(publicData) {
+  const doc = document.documentElement.cloneNode(true);
+  doc.querySelector('#app').textContent = '';
+  doc.querySelector('#media-content').textContent = '';
+  doc.querySelector('#media').removeAttribute('open');
+  doc.querySelector('#portfolio-data').textContent = JSON.stringify(publicData).replace(/</g,'\\u003c');
+  doc.lang = 'zh-CN';
+  doc.querySelector('title').textContent = publicData ? '个人网站' : '个人网站模板 · 编辑台';
+  return '<!doctype html>\n' + doc.outerHTML;
+}
+function exportWebsite() {
+  const published = structuredClone(data);
+  if (!isVisible('home')) published.home = {};
+  for (const key of [...pageTypes,...Object.keys(data.custom)]) {
+    if (key === 'home') continue;
+    if (key === 'publications') published[key] = data[key].filter(row => (isVisible('home') && row.home) || (isVisible(key) && row.published));
+    else if (!isVisible(key)) published[key] = [];
+  }
+  for (const key of Object.keys(data.custom).filter(key => !isVisible(key))) {
+    delete published.custom[key];
+    delete published[key];
+  }
+  if (!isVisible('photography')) {
+    published.cameras = [];
+    photographyIntro.forEach(([key]) => delete published.settings[key]);
+  }
+  published.stocks = [];
+  download('index.html',new Blob([portableHtml(published)],{type:'text/html;charset=utf-8'}));
+}
+function canLeave() { return !dirty || confirm('表单有未保存的修改。放弃这些修改？'); }
+async function changeEntries(button) {
+  if (!canLeave()) return;
+  const next = structuredClone(data);
+  const list = next[section];
+  if (button.dataset.remove !== undefined) {
+    const i = Number(button.dataset.remove);
+    if (!confirm('删除「' + entryTitle(list[i],section) + '」？')) return;
+    list.splice(i,1);
+  } else {
+    const i = Number(button.dataset.move), dest = i + Number(button.dataset.offset);
+    [list[i],list[dest]] = [list[dest],list[i]];
+  }
+  busy = true;
+  try { await persist(next,'已更新。'); index = null; render(); }
+  catch (err) { status(err.message,true); }
+  finally { busy = false; }
+}
+async function changePages(button) {
+  const next = structuredClone(data);
+  const { detach, shift, offset } = button.dataset;
+  if (detach) {
+    next.pages = next.pages.filter(key => key !== detach && !(detach === 'photography' && key === 'cameras'));
+  } else {
+    const from = Number(shift), to = from + Number(offset);
+    [next.pages[from],next.pages[to]] = [next.pages[to],next.pages[from]];
+  }
+  busy = true;
+  try {
+    await persist(next,detach ? '已移出导航。重新添加此页面即可继续编辑原有内容。' : '页面顺序已更新。');
+    render();
+  } catch (err) { status(err.message,true); }
+  finally { busy = false; }
+}
+app.addEventListener('click',async event => {
+  const button = event.target.closest('button');
+  if (!button || busy) return;
+  const d = button.dataset;
+  if (view === 'editor') {
+    if (d.export !== undefined) {
+      if (dirty && !confirm('导出上次保存的版本？当前表单仍可继续编辑。')) return;
+      exportWebsite();
+    }
+    else if (d.template !== undefined) download('portfolio-editor.html',new Blob([portableHtml(null)],{type:'text/html;charset=utf-8'}));
+    else if (d.backup !== undefined) download('portfolio-backup.json',new Blob([JSON.stringify(data)],{type:'application/json'}));
+    else if (d.shift !== undefined || d.detach) await changePages(button);
+    else if (d.move !== undefined || d.remove !== undefined) await changeEntries(button);
+    else if (['section','preview','edit','new','cancel'].some(key => key in d) && canLeave()) {
+      dirty = false; message = ''; error = false;
+      if (d.section !== undefined) { section = d.section; index = null; }
+      if (d.preview !== undefined) { view = 'preview'; page = section === 'cameras' ? 'photography' : isVisible(section) ? section : null; }
+      if (d.edit !== undefined) index = Number(d.edit);
+      if (d.new !== undefined) index = data[section].length;
+      if (d.cancel !== undefined) index = null;
+      render();
+    }
+    return;
+  }
+  if (d.return !== undefined && !exported) { view = 'editor'; lang = 'zh'; render(); }
+  if (d.page) { page = d.page; render(); window.scrollTo(0,0); }
+  if (d.lang) { lang = d.lang; render(); }
+  if (d.photo !== undefined) {
+    const row = data.photography[Number(d.photo)];
+    media(row.image,[content(row,'title') || row.alt,row.date,row.stock].filter(Boolean).join(' · '));
+  }
+  if (d.wechat !== undefined) media(data.home.qr,data.home.wechat || 'WeChat');
+  if (d.file) {
+    const cardEl = button.closest('[data-record]');
+    const row = cardEl ? data[cardEl.dataset.record][Number(cardEl.dataset.index)] : data.home;
+    const base64 = row[d.file].split(',')[1];
+    download(d.filename,new Blob([Uint8Array.from(atob(base64),char => char.charCodeAt(0))],{type:'application/pdf'}));
+  }
+});
+app.addEventListener('change',event => {
+  const key = event.target.dataset.filter;
+  if (!key) return;
+  filters[key] = event.target.value;
+  if (key === 'medium') filters.stock = 'all';
+  render();
+  app.querySelector('[data-filter="' + key + '"]')?.focus();
+});
+app.addEventListener('submit',async event => {
+  const kind = event.target.id;
+  if (!['add-page','custom-page','photo-intro'].includes(kind)) return;
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  try {
+    const next = structuredClone(data);
+    const fields = new FormData(event.target);
+    if (kind === 'add-page' || kind === 'custom-page') {
+      let key = fields.get('kind');
+      if (key === 'custom') {
+        byId('custom-page').hidden = false;
+        byId('custom-page').elements.namedItem('zh').focus();
+        return;
+      }
+      if (kind === 'custom-page') {
+        const labels = [fields.get('zh').trim(),fields.get('en').trim()];
+        if (!labels.some(Boolean)) throw new Error('请至少填写一个语言的页面名称。');
+        key = 'custom-' + crypto.randomUUID();
+        next.custom[key] = labels;
+        next[key] = [];
+      }
+      if (!key || next.pages.includes(key)) return;
+      next.pages.push(key);
+      await persist(next,'页面已添加。');
+      section = key;
+      index = null;
+    } else {
+      for (const [key,,type] of photographyIntro) {
+        const value = fields.get(key);
+        if (type !== 'image') next.settings[key] = value.trim();
+        else if (value?.size) next.settings[key] = await readAsset(value,type);
+        else if (fields.has('remove-' + key)) delete next.settings[key];
+      }
+      await persist(next,'摄影引言已保存。');
+    }
+    render();
+  } catch (err) { status(err.message,true); }
+  finally { busy = false; }
+});
+if (exported || examplePreview) render();
+else {
+  window.addEventListener('beforeunload',event => {
+    if (dirty) { event.preventDefault(); event.returnValue = true; }
+  });
+  database('readonly',store => store.get(draftKey)).then(saved => {
+    if (saved) data = safeBackup(saved);
+    if (exampleMode && !isVisible(section)) section = 'pages';
+    render();
+  }).catch(() => {
+    render();
+    status('浏览器无法打开草稿存储。请使用允许本地存储的窗口。',true);
+  });
+}
+</script>
+
+
+</body></html>
